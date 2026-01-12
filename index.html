@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Магазин в деревне</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+  <h1>Продуктовый Магазин</h1>
+</header>
+
+<!-- Кнопка корзины для мобильных -->
+<button class="cart-toggle" id="cart-toggle">Корзина</button>
+
+<!-- Блок корзины -->
+<div class="cart" id="cart">
+
+  <h3>Корзина</h3>
+
+  <ul id="cart-items"></ul>
+  <p class="cart-empty">Корзина пуста</p>
+
+  <div class="cart-total">
+    <span>Итого:</span>
+    <span id="cart-total-price">0 ₽</span>
+  </div>
+
+  <button id="cart-clear" class="cart-btn">Очистить корзину</button>
+  <button id="cart-order" class="cart-btn">Оформить заказ</button>
+</div>
+
+<main>
+
+  <section class="categories">
+    <button class="category-btn">Хлеб</button>
+    <button class="category-btn">Молочное</button>
+    <button class="category-btn">Овощи</button>
+    <button class="category-btn">Напитки</button>
+  </section>
+
+  <section class="products">
+
+    <div class="product">
+      <img src="https://i.imgur.com/3FFdArH.jpg" alt="Хлеб">
+      <h4>Хлеб деревенский</h4>
+      <p>Цена: <span class="price">35</span> ₽</p>
+      <button class="add-to-cart">Добавить в корзину</button>
+    </div>
+
+    <div class="product">
+      <img src="https://i.imgur.com/2aJQ7kA.png" alt="Молоко">
+      <h4>Молоко</h4>
+      <p>Цена: <span class="price">70</span> ₽</p>
+      <button class="add-to-cart">Добавить в корзину</button>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- Модалка -->
+<div class="modal" id="orderModal">
+  <div class="modal-content">
+   
+    <h3>Способ получения</h3>
+
+<div class="delivery-method">
+  <label>
+    <input type="radio" name="delivery" value="pickup" checked>
+    Самовывоз
+  </label>
+
+  <label>
+    <input type="radio" name="delivery" value="delivery">
+    Доставка
+  </label>
+</div>
+
+<div id="delivery-address-block" style="display: none; margin-top: 10px;">
+  <input id="delivery-address" type="text" placeholder="Введите адрес доставки">
+</div>
+
+    <span class="close">&times;</span>
+
+    <h2>Ваш заказ</h2>
+
+    <div id="order-items"></div>
+
+    <button id="confirm-order" class="confirm-btn">Подтвердить заказ</button>
+
+    <div id="order-status" class="status"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+document.getElementById("cart-toggle").onclick = () => {
+  document.getElementById("cart").classList.toggle("open");
+};
+</script>
+
+</body>
+</html>
+
+
